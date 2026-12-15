@@ -180,4 +180,23 @@ public class JWTValidatorKeySafetyTest {
             }
         }
     }
+
+    @Test
+    public void rs256WithoutKid_isRejectedWhenJwksHasMoreThanOneKey() throws Exception {
+        // jwks-rsa resolves a missing kid only for a single-key JWKS; this is also true for an RSA-only JWKS
+        for (String[] keys : orders()) {
+            try {
+                validatorFor(keys).validateToken(rs256(null), req);
+                fail("token without kid accepted");
+            } catch (VerifyAccessTokenException expected) {
+                // fail closed
+            }
+        }
+    }
+
+    @Test
+    public void rs256WithoutKid_isAcceptedWhenJwksHasASingleRsaKey() throws Exception {
+        DecodedJWT jwt = validatorFor(rsaJwk("rsa1")).validateToken(rs256(null), req);
+        assertThat(jwt.getSubject()).isEqualTo("u");
+    }
 }
