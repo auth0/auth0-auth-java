@@ -23,7 +23,7 @@ This repository contains multiple modules designed for different use cases:
 
 ```
 auth0-springboot-api (Published)
-    ↳ bundles auth0-api-java (Internal - not published separately)
+    ↳ depends on auth0-api-java (core library, also published)
     ↳ examples in auth0-springboot-api-playground
 ```
 
@@ -80,13 +80,14 @@ This project uses Gradle with a multi-module setup:
 
 ## 📦 Publishing
 
-Spring Boot integration module is published as a public artifact:
+The Spring Boot integration module and the core library are published as public artifacts:
 
 | Module                 | Group ID    | Artifact ID            | Version        | Status           |
 | ---------------------- | ----------- | ---------------------- |----------------| ---------------- |
 | `auth0-springboot-api` | `com.auth0` | `auth0-springboot-api` | `1.0.0-beta.2.2` | 📦 **Published** |
+| `auth0-api-java`       | `com.auth0` | `auth0-api-java`       | `1.0.0-beta.2.2` | 📦 **Published** |
 
-The core library (`auth0-api-java`) is bundled as an internal dependency within the Spring Boot module and is not published separately.
+The core library (`auth0-api-java`) is also published to Maven Central (versions `1.0.0-beta.0` to `1.0.0-beta.2.2`) and is a regular compile dependency of the Spring Boot module.
 
 ## 🤝 Contributing
 
