@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0-beta.3](https://github.com/auth0/auth0-auth-java/tree/1.0.0-beta.3) (2026-12-17)
+
+**Added**
+- Spring Boot 4 support: `auth0-springboot-api` is now built and tested against Spring Boot 4.1.3 (Spring Framework 7, Spring Security 7, Tomcat 11). Spring Boot 3.2+ applications continue to work on their own Spring stack [\#103](https://github.com/auth0/auth0-auth-java/pull/103) ([tanya732](https://github.com/tanya732))
+
+**Security**
+- The Spring Boot 4 upgrade addresses CVE-2026-59273, CVE-2026-47885, CVE-2026-59314, CVE-2026-59281, CVE-2026-47889, CVE-2026-59414 and CVE-2026-59373, and moves the Spring-managed `jackson-databind` to 2.21.8 for CVE-2026-110879. Applications on Spring Boot 3 receive these fixes only after upgrading to Spring Boot 4 [\#103](https://github.com/auth0/auth0-auth-java/pull/103) ([tanya732](https://github.com/tanya732))
+
+**Changed**
+- Bump `com.fasterxml.jackson.core:jackson-databind` from 2.23.0 to 2.23.1 [\#108](https://github.com/auth0/auth0-auth-java/pull/108) ([dependabot](https://github.com/apps/dependabot))
+
 ## [1.0.0-beta.2.2](https://github.com/auth0/auth0-auth-java/tree/1.0.0-beta.2.2) (2026-11-20)
 
 **Security**
