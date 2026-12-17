@@ -13,7 +13,7 @@ This library builds on top of the standard Spring Security JWT authentication, p
 
 ## Requirements
 
-- **Spring Boot 3.2+** (requires Java 17+) for Spring Boot integration
+- **Spring Boot 3.2+ or 4.x** (requires Java 17+) for Spring Boot integration. The library is built against Spring Boot 4; keep your application on a supported Spring Boot release to receive Spring security fixes.
 
 ## Getting Started
 
